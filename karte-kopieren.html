@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEC Bewertungs-Karte</title>
+<style>
+  :root { --bg:#F4F5F7; --panel:#FFFFFF; --text:#1F2328; --muted:#5F6368; --line:#DADCE0; --accent:#1A73E8; --ok:#1E7B34; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 Arial,Helvetica,sans-serif; }
+  main { max-width:560px; margin:0 auto; padding:28px 16px 48px; }
+  h1 { font-size:22px; line-height:1.25; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
+  button { font:inherit; cursor:pointer; border-radius:10px; }
+  #copy { display:block; width:100%; padding:16px; border:0; background:var(--accent); color:#FFFFFF; font-size:18px; font-weight:bold; }
+  #copy:focus-visible, #copyText:focus-visible { outline:3px solid #8AB4F8; outline-offset:2px; }
+  #status { min-height:24px; margin:10px 0 0; font-weight:bold; text-align:center; }
+  #status.ok { color:var(--ok); } #status.err { color:#B3261E; }
+  ol { margin:0; padding-left:22px; } li { margin:4px 0; }
+  kbd { font:inherit; font-weight:bold; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:0 5px; background:#FAFAFA; }
+  .label { font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin:0 0 10px; }
+  #card { display:inline-block; max-width:100%; }
+  #card img { max-width:100%; height:auto; }
+  .tip { font-size:14px; color:var(--muted); }
+  #copyText { padding:10px 14px; border:1px solid var(--line); background:#FFFFFF; color:var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bewertungs-Karte f&uuml;r Ihre E-Mails</h1>
+  <p class="sub">BEC &middot; zum Einf&uuml;gen in GMX und andere Webmailer</p>
+
+  <div class="panel">
+    <button id="copy" type="button">Karte kopieren</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <ol>
+      <li>Auf <b>&bdquo;Karte kopieren&ldquo;</b> klicken.</li>
+      <li>In GMX die E-Mail schreiben und unter den Text klicken.</li>
+      <li><kbd>Strg</kbd> + <kbd>V</kbd> dr&uuml;cken (Mac: <kbd>&#8984;</kbd> + <kbd>V</kbd>) &ndash; fertig.</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <p class="label">So sieht die Karte aus</p>
+    <div id="card"><div><a href="https://search.google.com/local/writereview?placeid=ChIJZf8vTgCdpEcRYGUr8W0YCew" target="_blank" title="Jetzt auf Google bewerten"><img src="https://sumrizeventure.github.io/bec-signature/bec-card-image.png" width="340" height="356" alt="★★★★★ Zufrieden mit unserer Arbeit? Jetzt auf Google bewerten" border="0" style="display:block;width:340px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;"></a></div><div><a href="mailto:bec-gbr@gmx.de?subject=Feedback%20zu%20meinem%20Auftrag" title="E-Mail an BEC schreiben"><img src="https://sumrizeventure.github.io/bec-signature/bec-feedback-image.png" width="340" height="33" alt="Etwas hat nicht gepasst? Schreiben Sie uns hier." border="0" style="display:block;width:340px;max-width:100%;height:auto;border:0;outline:none;text-decoration:none;"></a></div></div>
+  </div>
+
+  <div class="panel tip">
+    <p style="margin-top:0"><b>Wann einf&uuml;gen?</b> Am besten in jede Abschluss-Mail an Kunden, zum Beispiel mit der Rechnung.</p>
+    <p><b>Schnell wiederfinden:</b> Diese Seite mit <kbd>Strg</kbd> + <kbd>D</kbd> als Lesezeichen speichern, direkt neben GMX.</p>
+    <p style="margin-bottom:0"><b>Am Handy (GMX-App):</b> Falls die Karte dort nicht richtig erscheint, die Text-Version nehmen.
+      <button id="copyText" type="button">Text-Version kopieren</button></p>
+  </div>
+</main>
+<script>
+  var PLAIN = "★★★★★ Zufrieden mit unserer Arbeit?\nWir freuen uns über Ihre Bewertung auf Google:\nhttps://search.google.com/local/writereview?placeid=ChIJZf8vTgCdpEcRYGUr8W0YCew\n\nEtwas hat nicht gepasst? Schreiben Sie uns: bec-gbr@gmx.de";
+  var statusEl = document.getElementById('status');
+  function say(msg, ok) { statusEl.textContent = msg; statusEl.className = ok ? 'ok' : 'err'; }
+  function selectionCopy(node) {
+    var r = document.createRange(); r.selectNode(node);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    var done = false; try { done = document.execCommand('copy'); } catch (e) {}
+    s.removeAllRanges(); return done;
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    var html = document.getElementById('card').innerHTML;
+    var ok = function () { say('Kopiert! Jetzt in die GMX-Mail klicken und Strg + V dr\u00fccken.', true); };
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([PLAIN], { type: 'text/plain' })
+      })]).then(ok, function () { selectionCopy(document.getElementById('card')) ? ok() : say('Kopieren hat nicht geklappt. Bitte die Karte markieren und Strg + C dr\u00fccken.', false); });
+    } else if (selectionCopy(document.getElementById('card'))) { ok(); }
+    else { say('Kopieren hat nicht geklappt. Bitte die Karte markieren und Strg + C dr\u00fccken.', false); }
+  });
+  document.getElementById('copyText').addEventListener('click', function () {
+    var ok = function () { say('Text kopiert! In der App ins Mail-Feld tippen und einf\u00fcgen.', true); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PLAIN).then(ok, function () { say('Kopieren hat nicht geklappt.', false); });
+    } else {
+      var t = document.createElement('textarea'); t.value = PLAIN; document.body.appendChild(t); t.select();
+      var done = false; try { done = document.execCommand('copy'); } catch (e) {} t.remove(); done ? ok() : say('Kopieren hat nicht geklappt.', false);
+    }
+  });
+  // the preview is only a preview: clicking it should not open Google or the mail program
+  document.getElementById('card').addEventListener('click', function (e) { if (e.target.closest('a')) e.preventDefault(); });
+</script>
+</body>
+</html>

@@ -9,11 +9,18 @@ and the word "hier" in the grey feedback line below it opens an email to bec-gbr
 | `bec-review-widget.html` | The signature card. Open it in Chrome, press Ctrl+A, Ctrl+C and paste it into Gmail's signature editor. |
 | `bec-logo.png` | BEC logo, redrawn from a small original, transparent background (shown at 160×88 px, stored at 2×). |
 | `google-g.png` | Google "G" badge (shown at 30×30 px, stored at 3×). |
+| `karte-kopieren.html` | Copy page for writing in GMX (or any webmail that strips design): one button copies the card, then Ctrl+V into the email. Bookmark it next to GMX. |
+| `bec-card-image.png` | The card as one image, linked to the review page (shown at 340×356 px, stored at 3×). Used by the copy page. |
+| `bec-feedback-image.png` | The grey feedback line as an image, linked to the email address (shown at 340×33 px, stored at 3×). |
 
 The images are served with GitHub Pages:
 
 - https://sumrizeventure.github.io/bec-signature/bec-logo.png
 - https://sumrizeventure.github.io/bec-signature/google-g.png
+- https://sumrizeventure.github.io/bec-signature/bec-card-image.png
+- https://sumrizeventure.github.io/bec-signature/bec-feedback-image.png
+
+Copy page for GMX: https://sumrizeventure.github.io/bec-signature/karte-kopieren.html
 
 **Keep this repository public and keep the file names.** Emails that have already
 been sent load the images from these addresses. To swap an image, upload a
