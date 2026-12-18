@@ -52,3 +52,7 @@ the normal card. `ghl-code-premium.txt` is its image version for GoHighLevel
 The CTA button is an image, a twin of the card face (same width and corners), so dark mode in
 the Gmail app cannot make it unreadable. Earlier premium images stay online for emails already
 sent. `ghl-code-premium.txt` still shows the earlier premium design.
+
+### White version
+
+`bec-premium-white-review-widget.html`: white Twin card (face `bec-card-face-white-v1.png`, green logo; button `bec-cta-white-v1.png`).
